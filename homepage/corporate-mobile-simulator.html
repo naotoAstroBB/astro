@@ -38,8 +38,8 @@
 <section class="editorial"><div class="container editorial-inner">
 <p><a href="corporate-mobile.html">法人携帯・回線の事業ページ</a> › 総額シミュレーター</p>
 <section class="am-tool" aria-labelledby="calc-title">
-<h2 id="calc-title">現在の契約と新しい見積もりを比較</h2>
-<p>まず例を選ぶと、端末の買い替えや割引で総額がどれだけ変わるか、その場で比べられます。例はすべて架空です。自社の見積もりに置き換えるときは税込・税抜をそろえ、すでに払った金額は入れません。</p>
+<h2 id="calc-title">今の契約と新しい見積もりを比べる</h2>
+<p>まず試算例を選んで、端末を残す場合と買い替える場合を比べてみましょう。自社の数字を入れるときは税込・税抜をそろえ、これから払う金額だけを入力します。</p>
 <form id="am-form" novalidate>
 <div class="am-buttons" aria-label="モデルケースの入力"><button type="button" class="btn btn-outline" data-model="10">10回線・端末も買う</button><button type="button" class="btn btn-outline" data-model="10-keep">10回線・端末を残す（割引あり）</button><button type="button" class="btn btn-outline" data-model="10-keep-no-discount">10回線・端末を残す（割引なし）</button><button type="button" class="btn btn-outline" data-model="30">30回線の例</button><button type="button" class="btn btn-outline" data-model="50">50回線の例</button></div>
 <p id="am-model" role="status">10回線の架空モデルを表示しています。</p>
@@ -48,7 +48,7 @@
 <details><summary>管理工数の時間単価を設定（任意）</summary><p>現金の支払額には含めません。上の各契約の詳細欄に月間作業時間を入れてください。</p><label for="rate">管理工数の時間単価（1時間あたり）<span class="am-input"><input id="rate" name="rate" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">円</span></span></label></details>
 <div class="am-buttons"><button class="btn" type="submit">総額を比較する</button><button class="btn btn-outline" type="button" id="am-save">この端末に入力内容を保存</button><button class="btn btn-outline" type="button" id="am-load">保存した入力を復元</button><button class="btn btn-outline" type="button" id="am-clear">保存を削除</button></div>
 <p id="am-storage" role="status"></p><p id="am-error" role="alert" hidden></p>
-<p class="am-note">入力内容はブラウザ内で計算し、送信しません。「この端末に入力内容を保存」を押したときだけ、入力値をこのブラウザに保存します。共用端末では保存ボタンを使わずにご利用ください。</p>
+<p class="am-note">入力した金額は外部に送信しません。保存ボタンを押した場合だけ、このブラウザに残ります。共用端末では保存せずに使いましょう。</p>
 </form>
 <noscript><p>試算にはJavaScriptが必要です。下のモデルケースはそのまま読めます。</p></noscript>
 <section id="am-results" aria-labelledby="am-result-title" hidden>
@@ -64,10 +64,10 @@
 <p id="am-cross"></p><p id="am-time"></p><p id="am-exit"></p>
 <p id="am-terms"></p>
 <button type="button" class="btn btn-outline" id="am-print">この結果を印刷・PDF保存</button>
-<details id="am-monthly"><summary>月別支払額と累積差額を見る</summary><p>累積差額はグラフと同じく「見直し後 − 継続」です。プラスなら、その月までの支払いは見直し後の方が多いことを表します。</p><div class="am-scroll" tabindex="0" role="region" aria-label="月別支払額と累積差額の表"><table class="about-table"><thead><tr><th scope="col">月</th><th scope="col">継続</th><th scope="col">見直し後</th><th scope="col">累積差額</th></tr></thead><tbody id="am-rows"></tbody></table></div></details>
+<details id="am-monthly"><summary>月別支払額と累積差額を見る</summary><p>「累積差額」は、その月までの支払いを合計した差です。</p><div class="am-scroll" tabindex="0" role="region" aria-label="月別支払額と累積差額の表"><table class="about-table"><thead><tr><th scope="col">月</th><th scope="col">継続</th><th scope="col">見直し後</th><th scope="col">累積差額</th></tr></thead><tbody id="am-rows"></tbody></table></div></details>
 </section>
 </section>
-<section id="models"><h2>入力しなくても読める結果例</h2><p>下の金額は考え方を確かめるための架空の試算です。ASTRO Marketの実績・販売価格・見積条件とは異なります。単位は税込想定の円。</p>
+<section id="models"><h2>入力しなくても読める結果例</h2><p>10回線・30回線の架空例です。金額は税込とします。</p>
 <div class="am-scroll" tabindex="0" role="region" aria-label="10回線と30回線のモデル結果"><table class="about-table"><thead><tr><th scope="col">モデル</th><th scope="col">24か月・継続</th><th scope="col">24か月・見直し後</th><th scope="col">見直し側の期間後残債</th></tr></thead><tbody><tr><th scope="row">10回線</th><td>876,000円</td><td>998,000円</td><td>60,000円</td></tr><tr><th scope="row">30回線</th><td>2,736,000円</td><td>2,820,000円</td><td>0円</td></tr></tbody></table></div>
 <h3>10回線：月額が下がっても、24か月では継続が有利</h3><p>継続は1回線3,300円、旧端末は<b>全台で月7,000円を12回</b>。見直し後は1回線2,800円＋オプション450円。新端末は全台で月5,000円を36回、最初の6か月は1回線200円引き。初月に手数料26,000円と旧端末の一括精算84,000円がかかります。通信費は毎月500円下がりますが、24か月の支払額は見直し後の方が122,000円多く、新端末の支払いも60,000円残ります。</p>
 <h3>30回線：同じ見積もりでも、24か月と36か月で結果が逆転</h3><p>継続は1回線3,800円、全体で月114,000円。見直し後は1回線3,300円＋全回線の管理費月1,000円で、全体で月100,000円と仮定します。初月の一時費用は420,000円、期間限定割引と別払いの端末分割はありません。24か月では見直し後の方が84,000円多い一方、30か月目に累積が同額になり、31か月目からは見直し後が安くなります。36か月の支払額は継続4,104,000円、見直し後4,020,000円です。</p>
