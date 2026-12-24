@@ -1,0 +1,12 @@
+.hero.astro-restored-hero{padding:clamp(40px,6vw,86px) 0 clamp(28px,5vw,62px)}
+.astro-restored-hero h1{font-size:clamp(1.65rem,4.6vw,3.3rem);line-height:1.3;margin:.35em auto .5em}
+.astro-restored-hero .hero-lead{max-width:43rem;margin-left:auto;margin-right:auto;font-size:clamp(.95rem,1.7vw,1.12rem)}
+.astro-restored-hero .am-actions{justify-content:center}
+.astro-restored-hero .hero-photo{margin-top:clamp(22px,4vw,36px)}
+.astro-restored-hero .scroll-cue{margin-top:clamp(20px,3vw,34px)}
+.astro-restored-hero :is(a,button):focus-visible{outline:3px solid #184899;outline-offset:3px}
+.astro-original-media{margin:0 0 1rem;aspect-ratio:3 / 2;border-radius:10px;overflow:hidden;background:#edf4fb}
+.astro-original-media img{display:block;width:100%;height:100%;object-fit:cover}
+.astro-original-media-ec{max-width:28rem}
+@media (max-width:540px){.astro-restored-hero .am-actions{gap:9px}.astro-restored-hero .am-actions .btn{padding:10px 14px}.astro-restored-hero .hero-lead{line-height:1.65}}
+@media (prefers-reduced-motion: reduce){.astro-restored-hero .blob,.astro-restored-hero .chip,.astro-restored-hero .scroll-cue{animation:none}}
