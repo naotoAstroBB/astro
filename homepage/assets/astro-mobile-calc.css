@@ -1,0 +1,21 @@
+.am-tool{border:1px solid #cbd5e1;border-radius:1.15rem;padding:clamp(.9rem,3vw,1.8rem);margin:1.5rem 0 3rem;background:#f6f9fe;color:#172d4b}
+.am-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1rem;align-items:start}
+.am-fields{display:grid;gap:.8rem;margin-top:.9rem}
+.am-tool label,.am-tool legend{font-weight:650;display:block}
+.am-tool fieldset{min-width:0;margin:0;padding:1rem;border:1px solid #c3d3e8;border-radius:.8rem;background:white}
+.am-tool input,.am-tool select{display:block;width:100%;max-width:100%;margin-top:.3rem;border:1px solid #8297b4;border-radius:.45rem;padding:.65rem .6rem;font:inherit;color:#172d4b;background:white;min-height:44px}
+.am-input{display:flex;align-items:center;gap:.45rem}.am-input input{min-width:0}.am-input>span{white-space:nowrap}
+.am-tool details{margin-block:1rem}.am-tool summary{cursor:pointer;min-height:44px;padding:.65rem .2rem;color:#1a477e;font-weight:700}
+.am-buttons{display:flex;flex-wrap:wrap;gap:.55rem;margin-block:1rem}.am-buttons .btn{margin:0;min-height:44px}
+.am-summary{border-left:.25rem solid #1d4ed8;background:#e8f1ff;padding:.9rem;font-weight:750}
+.am-scroll{overflow:auto;padding-bottom:.25rem}.am-scroll table{min-width:340px}.am-tool [aria-invalid=true]{border-color:#a81e2b;outline:2px solid #a81e2b}
+#am-error{color:#8e1421;font-weight:700}#am-stale{color:#684211;font-weight:700}.am-note{font-size:.91rem}
+.am-tool .about-table td,.am-tool .about-table th{overflow-wrap:normal}.am-tool tbody th{font-weight:650}
+#am-results{scroll-margin-top:7rem}
+@media(max-width:660px){.am-grid{grid-template-columns:minmax(0,1fr)}.am-buttons .btn{font-size:.88rem;padding-inline:.7rem}.am-scroll table{min-width:285px}}
+@media print{
+  @page{size:A4;margin:11mm}
+  body>*:not(main),main>section:not(.editorial),.editorial-inner>*:not(.am-tool),.am-tool>*:not(#am-results),#am-results #am-print,#am-monthly,#am-stale{display:none!important}
+  body,.container,.editorial,.am-tool,#am-results{margin:0!important;padding:0!important;max-width:none!important;width:auto!important;color:#111!important;background:#fff!important;border:0!important}
+  #am-results{display:block!important;font-size:11pt;line-height:1.32}#am-results p{margin:.35rem 0}#am-results h2{font-size:19pt;margin:0 0 .5rem}#am-results table{border-collapse:collapse;margin:.35rem 0}#am-results th,#am-results td{padding:.35rem .5rem!important}#am-results .am-scroll{overflow:visible}
+}

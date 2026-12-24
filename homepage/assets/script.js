@@ -98,6 +98,43 @@
     copyrightYear.textContent = String(new Date().getFullYear());
   }
 
+  // Event names only, no form values, no cookies, no endpoint or external script.
+  var metricNames = new Set([
+    "corporate_mobile_calculation_start", "corporate_mobile_calculation_complete",
+    "corporate_mobile_save", "corporate_mobile_print", "family_tool_start",
+    "family_tool_complete", "family_tool_print", "family_tool_save",
+    "erp_tool_start", "erp_tool_complete", "erp_tool_print",
+    "guide_to_service", "service_to_contact", "contact_submit_success"
+  ]);
+  window.astroTrack = function (name) {
+    if (!metricNames.has(name)) return;
+    window.dispatchEvent(new CustomEvent("astro:metric", {detail:{event:name, page:currentPage}}));
+  };
+  var toolScreens = {
+    "family-mobile.html":{key:"family",form:"#family-form"},
+    "erp-guide.html":{key:"erp",form:"#erp-calculator"}
+  };
+  var serviceScreens = new Set(["corporate-mobile.html","erp-service.html","services.html"]);
+  var guideScreens = new Set(["guides.html","corporate-mobile-guide.html","corporate-mobile-simulator.html","erp-guide.html","family-mobile.html","mobile-guide.html","phone-transfer.html","subscription-guide.html"]);
+  document.addEventListener("click", function(event) {
+    var link=event.target.closest("a[href]");
+    if (!link || link.origin!==location.origin) return;
+    var target=link.pathname.split("/").pop();
+    if (guideScreens.has(currentPage) && serviceScreens.has(target)) window.astroTrack("guide_to_service");
+    if (serviceScreens.has(currentPage) && target==="contact.html") window.astroTrack("service_to_contact");
+  });
+  var toolScreen=toolScreens[currentPage];
+  if (toolScreen) {
+    var localForm=document.querySelector(toolScreen.form);
+    if (localForm) {
+      localForm.addEventListener("input",function(){window.astroTrack(toolScreen.key+"_tool_start");},{once:true});
+      localForm.addEventListener("submit",function(){
+        if(localForm.checkValidity()) window.astroTrack(toolScreen.key+"_tool_complete");
+      });
+    }
+    window.addEventListener("beforeprint",function(){window.astroTrack(toolScreen.key+"_tool_print");});
+  }
+
   var contactForm = document.getElementById("contact-form");
   var formStatus = document.getElementById("form-status");
   if (contactForm && formStatus) {
@@ -126,6 +163,7 @@
         })
         .then(function (result) {
           if (result.ok) {
+            window.astroTrack("contact_submit_success");
             formStatus.textContent = "送信しました。お問い合わせいただきありがとうございます。";
             formStatus.className = "form-status is-success";
             contactForm.reset();

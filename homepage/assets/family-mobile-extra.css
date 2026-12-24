@@ -1,0 +1,17 @@
+.family-cases {background:#f3f7ff;padding:1rem 1.2rem;border-radius:12px;margin:1.5rem 0}
+.family-cases h3 {margin-top:0}
+.family-cases li {margin:.85rem 0}
+.family-cases button {display:block;margin:.4rem 0}
+.family-fields {grid-column:1/-1;border:1px solid #d7e2f3;border-radius:8px;padding:.6rem;min-width:0}
+.family-fields > summary {font-weight:700;cursor:pointer;color:#174b90}
+.family-fields > label {margin-top:.65rem}
+.family-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.75rem 0}
+.family-facts div {background:#eef4ff;border-radius:8px;padding:.55rem .7rem;overflow-wrap:anywhere}
+.family-facts dt {font-size:.88rem}
+.family-facts dd {margin:0;font-weight:700}
+#family-share-text {width:100%;min-height:8rem}
+@media print {
+ body:has(#family-form) .site-header,body:has(#family-form) .site-footer,body:has(#family-form) .to-top,body:has(#family-form) .page-header,body:has(#family-form) .editorial-inner > :not(.reader-tool),body:has(#family-form) .reader-tool > :not(#family-form):not(h2),body:has(#family-form) #family-form > :not(#family-result):not(#family-summary){display:none !important}
+ body:has(#family-form) .editorial, body:has(#family-form) .reader-tool{margin:0;padding:0;border:none;background:white}
+ #family-result progress{display:none}
+}

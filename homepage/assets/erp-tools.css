@@ -1,0 +1,27 @@
+.erp-actions{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.erp-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.erp-panel{padding:1.25rem;border-radius:1rem;border:1px solid #d2deec;background:#f4f7fc;overflow-wrap:anywhere}
+.erp-steps{padding-inline-start:1.4rem}.erp-steps li{margin-bottom:.8rem}
+.erp-faq details{border:1px solid #d2deec;border-radius:.6rem;margin:.5rem 0;padding:.7rem 1rem}
+.erp-faq summary{cursor:pointer;font-weight:700;padding:.25rem 0}
+.erp-faq p{margin:.75rem 0 .3rem}
+.erp-contact{margin-top:1.75rem}.erp-contact h2{margin-top:0}
+.erp-rating{display:grid;grid-template-columns:minmax(0,1fr) minmax(9rem,auto);gap:1rem;align-items:center;border:1px solid #d2deec;background:white;border-radius:.6rem;padding:.8rem;margin:.5rem 0}
+.erp-rating h3{font-size:1rem;margin:0 0 .25rem}.erp-rating p{font-size:.9rem;margin:0}
+.erp-rating label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:700}
+.erp-rating select{font:inherit;font-size:16px;color:#172d51;border:1px solid #aebed4;border-radius:.35rem;background:#fff;min-height:44px;max-width:100%;padding:.35rem}
+.erp-result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:1rem 0}.erp-result-metrics div{border:1px solid #d2deec;border-radius:.6rem;padding:.7rem}.erp-result-metrics dt{font-size:.82rem}.erp-result-metrics dd{margin:0;font-weight:700}
+.erp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#erp-print-sheet{display:none}
+@media(max-width:640px){.erp-columns,.erp-rating,.erp-result-metrics{grid-template-columns:1fr}.erp-rating{gap:.5rem}}
+@media print{
+  body.erp-printing{font:10pt/1.4 sans-serif;background:white;color:black}
+  body.erp-printing>header,body.erp-printing>footer,body.erp-printing>button,
+  body.erp-printing main>section:not(#erp-print-sheet){display:none!important}
+  body.erp-printing #erp-print-sheet{display:block}
+  #erp-print-sheet h1{font-size:15pt;margin:0 0 8pt}
+  #erp-print-sheet h2{font-size:11pt;margin:10pt 0 2pt}
+  #erp-print-sheet p,#erp-print-sheet ol{margin:3pt 0}
+  #erp-print-sheet table{width:100%;border-collapse:collapse}
+  #erp-print-sheet td,#erp-print-sheet th{padding:3pt;border:1px solid #888;text-align:left}
+}

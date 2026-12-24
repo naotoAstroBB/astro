@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://astro-market.jp/guides.html</loc></url>
-  <url><loc>https://astro-market.jp/mobile-guide.html</loc></url>
-  <url><loc>https://astro-market.jp/erp-guide.html</loc></url>
-  <url><loc>https://astro-market.jp/ec-guide.html</loc></url>
+  <url><loc>https://astro-market.jp/about.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/contact.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/corporate-mobile-guide.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/corporate-mobile-simulator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/corporate-mobile.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/ec-guide.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/erp-guide.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/erp-service.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/family-mobile.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/guides.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://astro-market.jp/media.html</loc></url>
-  <url><loc>https://astro-market.jp/privacy.html</loc></url>
-  <url><loc>https://astro-market.jp/</loc></url>
-  <url><loc>https://astro-market.jp/services.html</loc></url>
-  <url><loc>https://astro-market.jp/about.html</loc></url>
-  <url><loc>https://astro-market.jp/news.html</loc></url>
-  <url><loc>https://astro-market.jp/contact.html</loc></url>
-  <url><loc>https://astro-market.jp/phone-transfer.html</loc></url>
-  <url><loc>https://astro-market.jp/subscription-guide.html</loc></url>
-  <url><loc>https://astro-market.jp/security-guide.html</loc></url>
-  <url><loc>https://astro-market.jp/family-mobile.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://astro-market.jp/mobile-guide.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/news.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/phone-transfer.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/privacy.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/security-guide.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/services.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://astro-market.jp/subscription-guide.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

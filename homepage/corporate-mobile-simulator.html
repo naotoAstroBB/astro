@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法人携帯の総額シミュレーター｜月額・残債・割引を比較 | ASTRO Market</title>
+<meta name="description" content="法人携帯の継続・見直しを24か月・36か月で比較。回線料、端末残債、割引終了、一時費用、管理工数を分けて試算できます。">
+<link rel="canonical" href="https://astro-market.jp/corporate-mobile-simulator.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://astro-market.jp/assets/; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://astro-market.jp/assets/style.css">
+<link rel="stylesheet" href="https://astro-market.jp/assets/reader-tools-v2.css">
+<link rel="stylesheet" href="assets/astro-mobile-calc.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/">ASTRO<span>Market</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="services.html">事業内容</a>
+      <a href="about.html">代表者情報</a>
+      <a href="news.html">お知らせ</a>
+      <a href="guides.html">暮らしと仕事のガイド</a>
+      <a href="media.html">運営メディア</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-header"><div class="container"><p>法人通信｜見積もり比較ツール</p><h1>法人携帯の総額シミュレーター</h1><p>月額が下がっても、旧端末の残債や初期費用まで入れると結果が変わります。更新せずに使い続ける場合と、新しい見積もりを同じ期間で比べましょう。</p></div></section>
+<section class="editorial"><div class="container editorial-inner">
+<p><a href="corporate-mobile.html">法人携帯・回線の事業ページ</a> › 総額シミュレーター</p>
+<section class="am-tool" aria-labelledby="calc-title">
+<h2 id="calc-title">現在の契約と新しい見積もりを比較</h2>
+<p>すべて税込など、同じ税の扱いにそろえてください。今後も払い続ける費用だけを入力し、すでに払った金額は入れません。</p>
+<form id="am-form" novalidate>
+<div class="am-buttons" aria-label="モデルケースの入力"><button type="button" class="btn btn-outline" data-model="10">10回線の例</button><button type="button" class="btn btn-outline" data-model="30">30回線の例</button><button type="button" class="btn btn-outline" data-model="50">50回線の例</button></div>
+<p id="am-model" role="status">10回線の架空モデルを表示しています。</p>
+<div class="am-grid"><label for="lines">比較する回線数<span class="am-input"><input id="lines" name="lines" type="text" inputmode="numeric" data-min="1" data-max="10000" data-step="1" value="10" required autocomplete="off"><span aria-hidden="true">回線</span></span></label><label for="term-preset">比較期間<select id="term-preset"><option value="24">24か月</option><option value="36">36か月</option><option value="custom">その他の期間</option></select></label><div id="am-custom" hidden><label for="term">任意の比較期間（1〜120か月）<span class="am-input"><input id="term" name="term" type="text" inputmode="numeric" data-min="1" data-max="120" data-step="1" value="24" required autocomplete="off"><span aria-hidden="true">か月</span></span></label></div></div>
+<div class="am-grid"><fieldset><legend>現在の契約を続ける</legend><label for="old-base">1回線あたりの基本料（月額）<span class="am-input"><input id="old-base" name="old-base" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="3,300" required autocomplete="off"><span aria-hidden="true">円</span></span></label><details><summary>通話料・端末・割引・管理費を入力</summary><div class="am-fields"><label for="old-option">1回線あたりの通話・データ追加料（月額）<span class="am-input"><input id="old-option" name="old-option" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="old-install">全端末の分割払い合計（月額）<span class="am-input"><input id="old-install" name="old-install" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="7,000" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="old-months">分割払いの残り回数／新たに払う回数<span class="am-input"><input id="old-months" name="old-months" type="text" inputmode="numeric" data-min="0" data-max="120" data-step="1" value="12" required autocomplete="off"><span aria-hidden="true">か月</span></span></label><label for="old-discount">1回線あたりの期間限定割引（月額）<span class="am-input"><input id="old-discount" name="old-discount" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="old-ends">割引が適用される月数<span class="am-input"><input id="old-ends" name="old-ends" type="text" inputmode="numeric" data-min="0" data-max="120" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">か月</span></span></label><label for="old-setup">初月の手数料など（一時費用）<span class="am-input"><input id="old-setup" name="old-setup" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="old-lump">旧端末などの一括精算額<span class="am-input"><input id="old-lump" name="old-lump" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="old-mdm">全回線の端末管理（MDM）など（月額）<span class="am-input"><input id="old-mdm" name="old-mdm" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="old-hours">社内の管理作業（時間／月）<span class="am-input"><input id="old-hours" name="old-hours" type="text" inputmode="decimal" data-min="0" data-max="744" data-step="0.1" value="0" required autocomplete="off"><span aria-hidden="true">時間</span></span></label></div></details></fieldset><fieldset><legend>新しい見積もりに切り替える</legend><label for="new-base">1回線あたりの基本料（月額）<span class="am-input"><input id="new-base" name="new-base" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="2,800" required autocomplete="off"><span aria-hidden="true">円</span></span></label><details><summary>通話料・端末・割引・管理費を入力</summary><div class="am-fields"><label for="new-option">1回線あたりの通話・データ追加料（月額）<span class="am-input"><input id="new-option" name="new-option" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="450" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="new-install">全端末の分割払い合計（月額）<span class="am-input"><input id="new-install" name="new-install" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="5,000" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="new-months">分割払いの残り回数／新たに払う回数<span class="am-input"><input id="new-months" name="new-months" type="text" inputmode="numeric" data-min="0" data-max="120" data-step="1" value="36" required autocomplete="off"><span aria-hidden="true">か月</span></span></label><label for="new-discount">1回線あたりの期間限定割引（月額）<span class="am-input"><input id="new-discount" name="new-discount" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="200" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="new-ends">割引が適用される月数<span class="am-input"><input id="new-ends" name="new-ends" type="text" inputmode="numeric" data-min="0" data-max="120" data-step="1" value="6" required autocomplete="off"><span aria-hidden="true">か月</span></span></label><label for="new-setup">初月の手数料など（一時費用）<span class="am-input"><input id="new-setup" name="new-setup" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="26,000" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="new-lump">旧端末などの一括精算額<span class="am-input"><input id="new-lump" name="new-lump" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="84,000" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="new-mdm">全回線の端末管理（MDM）など（月額）<span class="am-input"><input id="new-mdm" name="new-mdm" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">円</span></span></label><label for="new-hours">社内の管理作業（時間／月）<span class="am-input"><input id="new-hours" name="new-hours" type="text" inputmode="decimal" data-min="0" data-max="744" data-step="0.1" value="0" required autocomplete="off"><span aria-hidden="true">時間</span></span></label></div></details></fieldset></div>
+<details><summary>管理工数の時間単価を設定（任意）</summary><p>現金の支払額には含めません。上の各契約の詳細欄に月間作業時間を入れてください。</p><label for="rate">管理工数の時間単価（1時間あたり）<span class="am-input"><input id="rate" name="rate" type="text" inputmode="numeric" data-min="0" data-max="999999999" data-step="1" value="0" required autocomplete="off"><span aria-hidden="true">円</span></span></label></details>
+<div class="am-buttons"><button class="btn" type="submit">総額を比較する</button><button class="btn btn-outline" type="button" id="am-save">この端末に入力内容を保存</button><button class="btn btn-outline" type="button" id="am-load">保存した入力を復元</button><button class="btn btn-outline" type="button" id="am-clear">保存を削除</button></div>
+<p id="am-storage" role="status"></p><p id="am-error" role="alert" hidden></p>
+<p class="am-note">入力内容はブラウザ内で計算し、送信しません。「この端末に入力内容を保存」を押したときだけ、入力値をこのブラウザに保存します。共用端末では保存ボタンを使わずにご利用ください。</p>
+</form>
+<noscript><p>試算にはJavaScriptが必要です。下のモデルケースはそのまま読めます。</p></noscript>
+<section id="am-results" aria-labelledby="am-result-title" hidden>
+<h2 id="am-result-title" tabindex="-1">法人携帯の比較結果</h2>
+<p id="am-stale" role="status" hidden>入力が変わりました。「総額を比較する」を押すと結果に反映されます。</p>
+<p id="am-summary" class="am-summary"></p>
+<div class="am-scroll" tabindex="0" role="region" aria-label="比較結果の表"><table class="about-table"><thead><tr><th scope="col">比較項目</th><th scope="col">現在を継続</th><th scope="col">見直し後</th></tr></thead><tbody id="am-compare"></tbody></table></div>
+<p id="am-cross"></p><p id="am-time"></p><p id="am-exit"></p>
+<p id="am-terms"></p>
+<button type="button" class="btn btn-outline" id="am-print">この結果を印刷・PDF保存</button>
+<details id="am-monthly"><summary>月別支払額と累積差額を見る</summary><p>累積差額は「継続の累積支払い − 見直し後の累積支払い」です。プラスなら、その月までの支出は見直し後が少ないことを表します。</p><div class="am-scroll" tabindex="0" role="region" aria-label="月別支払額と累積差額の表"><table class="about-table"><thead><tr><th scope="col">月</th><th scope="col">継続</th><th scope="col">見直し後</th><th scope="col">累積差額</th></tr></thead><tbody id="am-rows"></tbody></table></div></details>
+</section>
+</section>
+<section id="models"><h2>入力しなくても読める結果例</h2><p>下の金額は考え方を確かめるための架空の試算です。ASTRO Marketの実績・販売価格・見積条件とは異なります。単位は税込想定の円。</p>
+<div class="am-scroll" tabindex="0" role="region" aria-label="10回線と30回線のモデル結果"><table class="about-table"><thead><tr><th scope="col">モデル</th><th scope="col">24か月・継続</th><th scope="col">24か月・見直し後</th><th scope="col">見直し側の期間後残債</th></tr></thead><tbody><tr><th scope="row">10回線</th><td>876,000円</td><td>998,000円</td><td>60,000円</td></tr><tr><th scope="row">30回線</th><td>2,736,000円</td><td>2,820,000円</td><td>0円</td></tr></tbody></table></div>
+<h3>10回線：月額が下がっても、24か月では継続が有利</h3><p>継続は1回線3,300円、旧端末は<b>全台で月7,000円を12回</b>。見直し後は1回線2,800円＋オプション450円。新端末は全台で月5,000円を36回、最初の6か月は1回線200円引き。初月に手数料26,000円と旧端末の一括精算84,000円がかかります。通信費は毎月500円下がりますが、24か月の支払額は見直し後の方が122,000円多く、新端末の支払いも60,000円残ります。</p>
+<h3>30回線：同じ見積もりでも、24か月と36か月で結果が逆転</h3><p>継続は1回線3,800円、全体で月114,000円。見直し後は1回線3,300円＋全回線の管理費月1,000円で、全体で月100,000円と仮定します。初月の一時費用は420,000円、期間限定割引と別払いの端末分割はありません。24か月では見直し後の方が84,000円多い一方、30か月目に累積が同額になり、31か月目からは見直し後が安くなります。36か月の支払額は継続4,104,000円、見直し後4,020,000円です。</p>
+</section>
+<section><h2>計算の前提と対象外</h2>
+<p>各月の現金支出は、基本料とオプションに回線数を掛け、対象月の割引を引いたうえで、その月に支払う端末分割と管理サービス費を足します。初月は一時費用と一括精算額も加えます。旧端末を一括精算する場合、同じ残債を見直し後の分割欄にも入れると二重計上になります。</p>
+<p>比較期間後に残る端末分割は期間中の支払総額とは別です。期間末に全額を精算すると仮定した差も表示しますが、実際の解約・返却時の金額ではありません。日割り、解約金、キャッシュバック、返却による免除や追加請求、プラン変更・料金改定、端末ごとに異なる分割の終了月は自動反映しません。端末の分割時期が異なる契約では、見積書の支払日程を別途確認してください。</p>
+<p>作業時間の試算は、社内で消費する時間を金額に置き換えた参考値です。その金額だけ人件費や請求額が下がるわけではありません。</p>
+<p>編集：ASTRO Market ｜ <time datetime="2026-12-24">2026年12月24日</time>作成・計算例確認<br>根拠：上記の公開計算式。実契約の条件は、現在の請求明細・端末割賦明細と、新しい見積書の注記を確認してください。</p>
+<p><a href="corporate-mobile-guide.html">見積書のどこを見るか確認する</a>　<a href="contact.html?topic=mobile">法人携帯・回線の相談へ</a></p>
+</section>
+</div></section></main>
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-links" aria-label="フッターナビゲーション"><a href="about.html">運営者情報</a><a href="media.html">運営メディア</a><a href="guides.html">暮らしと仕事のガイド</a><a href="privacy.html">プライバシーポリシー・広告について</a><a href="contact.html">お問い合わせ</a></nav>
+    <p>&copy; <span id="copyright-year">2026</span> ASTRO Market. All rights reserved.</p>
+  </div>
+</footer>
+
+<button id="to-top" class="to-top" aria-label="ページの先頭に戻る">↑</button>
+
+<script src="assets/script.js" defer></script>
+<script src="assets/astro-mobile-calc.js" defer></script>
+</body>
+</html>
