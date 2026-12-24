@@ -3,6 +3,8 @@
   const keys = ['base', 'option', 'install', 'months', 'discount', 'ends', 'setup', 'lump', 'mdm', 'hours'];
   const models = {
     10: [[3300, 0, 7000, 12, 0, 0, 0, 0, 0, 0], [2800, 450, 5000, 36, 200, 6, 26000, 84000, 0, 0]],
+    '10-keep': [[3300, 0, 7000, 12, 0, 0, 0, 0, 0, 0], [2800, 450, 0, 0, 200, 6, 26000, 84000, 0, 0]],
+    '10-keep-no-discount': [[3300, 0, 7000, 12, 0, 0, 0, 0, 0, 0], [2800, 450, 0, 0, 0, 0, 26000, 84000, 0, 0]],
     30: [[3800, 0, 0, 0, 0, 0, 0, 0, 0, 0], [3300, 0, 0, 0, 0, 0, 420000, 0, 1000, 0]],
     50: [[3500, 800, 50000, 8, 0, 0, 0, 0, 10000, 12], [3500, 600, 40000, 36, 300, 12, 150000, 400000, 24000, 3]]
   };
@@ -167,13 +169,13 @@
   all.forEach(input => input.addEventListener('blur', () => formatInput(input)));
   form.querySelectorAll('[data-model]').forEach(button => button.addEventListener('click', () => {
     const num = button.dataset.model;
-    get('lines').value = num;
+    get('lines').value = num.startsWith('10-') ? '10' : num;
     get('rate').value = num === '50' ? '5,000' : '0';
     termPreset.value = '24';
     get('term').value = '24';
     syncTerm();
     for (const [index, prefix] of ['old', 'new'].entries()) keys.forEach((k, i) => { get(prefix+'-'+k).value = fmt.format(models[num][index][i]); });
-    get('am-model').textContent = num + '回線の架空モデルを表示しています。';
+    get('am-model').textContent = '選択中：' + button.textContent.trim() + '（架空の例）';
     calculate();
   }));
   get('am-save').addEventListener('click', () => {
