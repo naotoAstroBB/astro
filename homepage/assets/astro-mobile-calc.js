@@ -30,8 +30,18 @@
     const cheaper = acc > 0 ? lastNotCheaper + 2 : null;
     return { old, next, cumulative, diff: acc, cross, cheaper, zeroOrPositive, exitDiff: acc + old.remain - next.remain };
   }
+  function chartData(cumulative) {
+    const values = [0, ...cumulative.map(n => -n)];
+    const top = Math.max(0, ...values);
+    const bottom = Math.min(0, ...values);
+    const lo = bottom === top ? -1 : bottom;
+    const hi = bottom === top ? 1 : top;
+    const x = i => 66 + 268 * i / (values.length - 1);
+    const y = n => 22 + 124 * (1 - (n - lo) / (hi - lo));
+    return { values, top, bottom, x, y, points: values.map((n,i) => x(i).toFixed(2) + ',' + y(n).toFixed(2)).join(' ') };
+  }
   // Module hook for tests only; browsers never create globals for calculator state.
-  if (typeof module !== 'undefined' && module.exports) module.exports = { totals, models, keys };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { totals, models, keys, chartData };
   if (typeof document === 'undefined') return;
   const get = id => document.getElementById(id);
   const form = get('am-form');
@@ -101,6 +111,36 @@
     });
     container.append(tr);
   }
+  function drawChart(cumulative) {
+    const chart = chartData(cumulative);
+    const {values, top, bottom, x, y, points} = chart;
+    const marks = get('am-chart-marks');
+    if (!marks) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const compact = new Intl.NumberFormat('ja-JP', { notation: 'compact', maximumFractionDigits: 1 });
+    function svg(name, attrs, label) {
+      const el = document.createElementNS(ns,name);
+      for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,String(v));
+      if (label != null) el.textContent = label;
+      marks.append(el);
+    }
+    marks.replaceChildren();
+    for (const n of [top, bottom].filter((n,i,a) => n && a.indexOf(n) === i && Math.abs(y(n)-y(0)) >= 16)) {
+      svg('line',{x1:66,x2:334,y1:y(n),y2:y(n),class:'astro-gridline'});
+      svg('text',{x:61,y:y(n)+4,'text-anchor':'end'},(n>0?'+':'−')+compact.format(Math.abs(n)));
+    }
+    svg('line',{x1:66,x2:334,y1:y(0),y2:y(0),class:'astro-zero'});
+    svg('text',{x:61,y:y(0)+4,'text-anchor':'end'},'0円');
+    svg('polyline',{points,class:'astro-line'});
+    const end=values.length-1;
+    svg('circle',{cx:x(end),cy:y(values[end]),r:4,class:'astro-point'});
+    for(const i of [...new Set([0, ...(end>=4?[Math.round(end/2)]:[]), end])]) {
+      svg('text',{x:x(i),y:172,'text-anchor':i===0?'start':i===end?'end':'middle'},i===0?'開始':i+'か月');
+    }
+    const last = values[end];
+    get('am-chart-desc').textContent = end + 'か月時点では、' + (last === 0 ? '累積支払いは同額です。' : '見直し後が' + amount(Math.abs(last)) + (last>0?'高い試算です。':'安い試算です。')) + ' 各月の数値は月別支払額と累積差額の表にもあります。';
+    get('am-figure').hidden=false;
+  }
   function calculate(scroll = false, sendEvent = false) {
     clearErrors();
     let lines, term, rate, oldPlan, newPlan;
@@ -114,6 +154,7 @@
     const { old, next, cumulative, diff, cross, cheaper, zeroOrPositive, exitDiff } = totals(lines, term, oldPlan, newPlan, rate);
     get('am-summary').textContent = term + 'か月では、' + (diff > 0 ? '見直し後の支払総額が' + amount(diff) + '少ない見込みです。' :
       diff < 0 ? '現在の契約を続ける方が' + amount(-diff) + '少ない見込みです。' : '支払総額は同じです。');
+    drawChart(cumulative);
     get('am-compare').replaceChildren();
     for (const [title, k] of [['期間内の現金支払い','cash'],['期間後に残る端末分割','remain'],['初月の支払額','first'],['うち初月の一時費用','one']]) {
       row(get('am-compare'), [title, amount(k === 'first' ? old.monthly[0] : old[k]), amount(k === 'first' ? next.monthly[0] : next[k])]);
@@ -139,7 +180,7 @@
     get('am-terms').textContent = '前提：' + lines + '回線、' + term + 'か月。継続：' + condition(oldPlan) + '。見直し：' + condition(newPlan) + '。' +
       (rate && (oldPlan.hours || newPlan.hours) ? '工数の時間単価 ' + amount(rate) + '。' : '') + ' 比較は入力条件に基づく試算です。見積金額や契約条件を保証しません。';
     get('am-rows').replaceChildren();
-    cumulative.forEach((n, index) => row(get('am-rows'), [(index+1) + 'か月', amount(old.monthly[index]), amount(next.monthly[index]), (n > 0 ? '+' : '') + amount(n)]));
+    cumulative.forEach((n, index) => row(get('am-rows'), [(index+1) + 'か月', amount(old.monthly[index]), amount(next.monthly[index]), (n < 0 ? '+' : '') + amount(n ? -n : 0)]));
     const result = get('am-results');
     result.hidden = false;
     get('am-stale').hidden = true;

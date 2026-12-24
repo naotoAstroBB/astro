@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://astro-market.jp/assets/style.css">
 <link rel="stylesheet" href="https://astro-market.jp/assets/reader-tools-v2.css">
 <link rel="stylesheet" href="assets/astro-mobile-calc.css">
+<link rel="stylesheet" href="/assets/astro-visuals.css">
 </head>
 <body>
 
@@ -53,12 +54,17 @@
 <section id="am-results" aria-labelledby="am-result-title" hidden>
 <h2 id="am-result-title" tabindex="-1">法人携帯の比較結果</h2>
 <p id="am-stale" role="status" hidden>入力が変わりました。「総額を比較する」を押すと結果に反映されます。</p>
-<p id="am-summary" class="am-summary"></p>
+<p id="am-summary" class="am-summary" role="status"></p>
+<figure class="astro-figure" id="am-figure" hidden>
+<figcaption>支払いの差は、何か月目から変わる？</figcaption>
+<svg id="am-chart" class="astro-plot" viewBox="0 0 360 190" role="img" aria-labelledby="am-chart-title am-chart-desc"><title id="am-chart-title">いまの契約と見直し後の累積支払いの差</title><desc id="am-chart-desc"></desc><g id="am-chart-marks" aria-hidden="true"></g></svg>
+<p>0円の線より上なら見直し後が高く、下なら見直し後が安い月です。契約終了後に残る端末代や管理工数の参考値は含めていません。</p>
+</figure>
 <div class="am-scroll" tabindex="0" role="region" aria-label="比較結果の表"><table class="about-table"><thead><tr><th scope="col">比較項目</th><th scope="col">現在を継続</th><th scope="col">見直し後</th></tr></thead><tbody id="am-compare"></tbody></table></div>
 <p id="am-cross"></p><p id="am-time"></p><p id="am-exit"></p>
 <p id="am-terms"></p>
 <button type="button" class="btn btn-outline" id="am-print">この結果を印刷・PDF保存</button>
-<details id="am-monthly"><summary>月別支払額と累積差額を見る</summary><p>累積差額は「継続の累積支払い − 見直し後の累積支払い」です。プラスなら、その月までの支出は見直し後が少ないことを表します。</p><div class="am-scroll" tabindex="0" role="region" aria-label="月別支払額と累積差額の表"><table class="about-table"><thead><tr><th scope="col">月</th><th scope="col">継続</th><th scope="col">見直し後</th><th scope="col">累積差額</th></tr></thead><tbody id="am-rows"></tbody></table></div></details>
+<details id="am-monthly"><summary>月別支払額と累積差額を見る</summary><p>累積差額はグラフと同じく「見直し後 − 継続」です。プラスなら、その月までの支払いは見直し後の方が多いことを表します。</p><div class="am-scroll" tabindex="0" role="region" aria-label="月別支払額と累積差額の表"><table class="about-table"><thead><tr><th scope="col">月</th><th scope="col">継続</th><th scope="col">見直し後</th><th scope="col">累積差額</th></tr></thead><tbody id="am-rows"></tbody></table></div></details>
 </section>
 </section>
 <section id="models"><h2>入力しなくても読める結果例</h2><p>下の金額は考え方を確かめるための架空の試算です。ASTRO Marketの実績・販売価格・見積条件とは異なります。単位は税込想定の円。</p>
@@ -85,7 +91,7 @@
 <button id="to-top" class="to-top" aria-label="ページの先頭に戻る">↑</button>
 
 <script src="assets/script.js" defer></script>
-<script src="assets/astro-mobile-calc.js?v=20261224-models" defer></script>
+<script src="assets/astro-mobile-calc.js?v=20261224-chart" defer></script>
 <aside id="astro-analytics-choice" class="astro-analytics" aria-labelledby="astro-analytics-title" hidden>
 <p id="astro-analytics-title"><strong>アクセス解析について</strong></p><p>サイト改善のため、同意いただいた場合に限り、閲覧やツールの利用状況をGoogle Analyticsで集計します。選択にかかわらず、すべての機能を利用できます。<a href="/privacy.html#access-analytics">詳しく見る</a></p>
 <p role="status"></p><div class="astro-analytics-actions"><button type="button" data-deny>許可しない</button><button type="button" data-allow>許可する</button></div></aside>
