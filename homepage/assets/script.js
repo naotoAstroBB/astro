@@ -9,20 +9,30 @@
 
   var currentPage = location.pathname.split("/").pop() || "index.html";
   navLinks.forEach(function (link) {
-    if (link.getAttribute("href") === currentPage) {
+    var target = new URL(link.href, location.href);
+    if (target.origin === location.origin && !target.hash && target.pathname.split("/").pop() === currentPage) {
       link.classList.add("is-active");
+      link.setAttribute("aria-current", "page");
     }
   });
 
   function closeNav() {
     nav.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "メニューを開く");
   }
 
   if (navToggle && nav) {
     navToggle.addEventListener("click", function () {
       var isOpen = nav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      navToggle.setAttribute("aria-label", isOpen ? "メニューを閉じる" : "メニューを開く");
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        closeNav();
+        navToggle.focus();
+      }
     });
     navLinks.forEach(function (link) {
       link.addEventListener("click", closeNav);
