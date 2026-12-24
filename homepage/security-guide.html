@@ -6,7 +6,7 @@
 <title>スマホとPCのデータを守る｜バックアップと認証 | ASTRO Market</title>
 <meta name="description" content="写真や書類の消失、不正ログイン、機器紛失に備える日常の対策。">
 <link rel="canonical" href="https://astro-market.jp/security-guide.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://astro-market.jp/assets/; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://astro-market.jp/assets/; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://astro-market.jp/assets/style.css">
@@ -38,11 +38,16 @@
     <nav class="footer-links" aria-label="フッターナビゲーション"><a href="about.html">運営者情報</a><a href="media.html">運営メディア</a><a href="guides.html">暮らしと仕事のガイド</a><a href="privacy.html">プライバシーポリシー・広告について</a><a href="contact.html">お問い合わせ</a></nav>
     <p>&copy; <span id="copyright-year">2026</span> ASTRO Market. All rights reserved.</p>
   </div>
+<div class="container"><button type="button" class="astro-analytics-settings" data-astro-analytics-settings>アクセス解析の設定</button></div>
 </footer>
 
 <button id="to-top" class="to-top" aria-label="ページの先頭に戻る">↑</button>
 
 <script src="assets/script.js" defer></script>
 <script src="assets/reader-tools-v2.js" defer></script>
+<aside id="astro-analytics-choice" class="astro-analytics" aria-labelledby="astro-analytics-title" hidden>
+<p id="astro-analytics-title"><strong>アクセス解析について</strong></p><p>サイト改善のため、同意いただいた場合に限り、閲覧やツールの利用状況をGoogle Analyticsで集計します。選択にかかわらず、すべての機能を利用できます。<a href="/privacy.html#access-analytics">詳しく見る</a></p>
+<p role="status"></p><div class="astro-analytics-actions"><button type="button" data-deny>許可しない</button><button type="button" data-allow>許可する</button></div></aside>
+<script src="/assets/astro-analytics.js" defer></script>
 </body>
 </html>

@@ -14,13 +14,13 @@ var presets={one:{a1:4500,a2:3500,a3:3500,b1:3500,b2:4100,b3:4100},bundle:{a1:40
 function apply(values){inputs.forEach(function(x){if(Object.prototype.hasOwnProperty.call(values,x.name))x.value=values[x.name];});render();}
 function notify(text){status.textContent=text;}
 function showResult(){byId("family-summary").focus();}
-function check(){form.querySelectorAll(":invalid").forEach(function(x){var d=x.closest("details");if(d)d.open=true;});if(form.reportValidity()){render();showResult();}}
+function check(){form.querySelectorAll(":invalid").forEach(function(x){var d=x.closest("details");if(d)d.open=true;});if(form.reportValidity()){render();showResult();root.astroTrack?.('family_tool_complete');}}
 form.addEventListener("submit",function(e){e.preventDefault();check();});form.addEventListener("input",render);
 byId("family-calc").addEventListener("click",check);byId("family-reset").addEventListener("click",function(){form.reset();render();});
 doc.querySelectorAll("[data-family-case]").forEach(function(b){b.disabled=false;b.addEventListener("click",function(){var v=Object.fromEntries(inputs.map(x=>[x.name,0]));v.months=24;apply(Object.assign(v,presets[b.dataset.familyCase]));showResult();});});
 byId("family-print").onclick=function(){if(!shareText)return notify("先に比較結果を表示してください。");root.print();};
-byId("family-share").onclick=async function(){if(!shareText)return notify("先に比較結果を表示してください。");try{await root.navigator.clipboard.writeText(shareText);notify("比較結果をコピーしました。");}catch(e){var box=byId("family-share-text");box.hidden=false;box.value=shareText;box.focus();box.select();notify("テキストを選択しました。コピーしてお使いください。");}};
-byId("family-save").onclick=function(){if(!shareText)return notify("有効な比較結果を表示してから保存してください。");try{root.localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(inputs.map(x=>[x.name,x.valueAsNumber]))));notify("入力をこのブラウザに保存しました。");}catch(e){notify("ブラウザの設定により保存できませんでした。");}};
+byId("family-share").onclick=async function(){if(!shareText)return notify("先に比較結果を表示してください。");try{await root.navigator.clipboard.writeText(shareText);root.astroTrack?.("family_tool_share");notify("比較結果をコピーしました。");}catch(e){var box=byId("family-share-text");box.hidden=false;box.value=shareText;box.focus();box.select();notify("テキストを選択しました。コピーしてお使いください。");}};
+byId("family-save").onclick=function(){if(!shareText)return notify("有効な比較結果を表示してから保存してください。");try{root.localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(inputs.map(x=>[x.name,x.valueAsNumber]))));root.astroTrack?.("family_tool_save");notify("入力をこのブラウザに保存しました。");}catch(e){notify("ブラウザの設定により保存できませんでした。");}};
 byId("family-load").onclick=function(){try{var data=root.localStorage.getItem(storageKey);if(!data)return notify("まだ保存した入力はありません。");var v=JSON.parse(data);if(!inputs.every(x=>Number.isInteger(v[x.name])&&v[x.name]>=Number(x.min)&&v[x.name]<=Number(x.max)))return notify("保存した入力を読み込めません。");apply(v);notify("保存した入力を読み込みました。");}catch(e){notify("保存した入力を読み込めません。");}};
 byId("family-clear").onclick=function(){try{root.localStorage.removeItem(storageKey);notify("このブラウザから保存を削除しました。");}catch(e){notify("保存状況を確認できませんでした。");}};
 ["family-calc","family-reset","family-print","family-share","family-save","family-load","family-clear"].forEach(x=>byId(x).disabled=false);render();})(typeof globalThis!=="undefined"?globalThis:this);

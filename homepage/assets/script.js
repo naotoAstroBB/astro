@@ -102,9 +102,9 @@
   var metricNames = new Set([
     "corporate_mobile_calculation_start", "corporate_mobile_calculation_complete",
     "corporate_mobile_save", "corporate_mobile_print", "family_tool_start",
-    "family_tool_complete", "family_tool_print", "family_tool_save",
+    "family_tool_complete", "family_tool_print", "family_tool_save", "family_tool_share",
     "erp_tool_start", "erp_tool_complete", "erp_tool_print",
-    "guide_to_service", "service_to_contact", "contact_submit_success"
+    "guide_to_service", "service_to_contact", "contact_submit_success", "business_inquiry_success"
   ]);
   window.astroTrack = function (name) {
     if (!metricNames.has(name)) return;
@@ -129,7 +129,7 @@
     if (localForm) {
       localForm.addEventListener("input",function(){window.astroTrack(toolScreen.key+"_tool_start");},{once:true});
       localForm.addEventListener("submit",function(){
-        if(localForm.checkValidity()) window.astroTrack(toolScreen.key+"_tool_complete");
+        if(toolScreen.key!=="family" && localForm.checkValidity()) window.astroTrack(toolScreen.key+"_tool_complete");
       });
     }
     window.addEventListener("beforeprint",function(){window.astroTrack(toolScreen.key+"_tool_print");});
@@ -164,6 +164,7 @@
         .then(function (result) {
           if (result.ok) {
             window.astroTrack("contact_submit_success");
+            if (["mobile","erp","ec"].includes(contactForm.elements.topic?.value)) window.astroTrack("business_inquiry_success");
             formStatus.textContent = "送信しました。お問い合わせいただきありがとうございます。";
             formStatus.className = "form-status is-success";
             contactForm.reset();
