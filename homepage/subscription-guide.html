@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://astro-market.jp/assets/style.css">
 <link rel="stylesheet" href="https://astro-market.jp/assets/reader-tools-v2.css">
-<link rel="stylesheet" href="/assets/astro-ux.css">
+<link rel="stylesheet" href="/assets/astro-ux.css?v=20261224-nav">
 </head>
 <body>
 
@@ -21,27 +21,61 @@
     <button class="nav-toggle" id="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
-    <nav class="nav" id="nav">
-      <div class="am-mobile-services" aria-label="主なサービス"><a href="/corporate-mobile.html">法人携帯・回線</a><a href="/corporate-mobile-simulator.html#calc-title">法人携帯の総額を試算</a><a href="/erp-service.html">勤怠・経費・請求のツール</a></div>
-      <a href="services.html">事業内容</a>
-      <a href="about.html">代表者情報</a>
-      <a href="news.html">お知らせ</a>
-      <a href="guides.html">暮らしと仕事のガイド</a>
-      <a href="media.html">運営メディア</a>
-      <a href="contact.html">お問い合わせ</a>
+    <nav class="nav am-nav" id="nav" aria-label="メインメニュー">
+      <div class="am-nav-group" role="group" aria-labelledby="nav-services">
+        <span class="am-nav-heading" id="nav-services">サービス</span>
+        <a href="/corporate-mobile.html">法人携帯・回線</a>
+        <a class="am-nav-mobile-only" href="/corporate-mobile-simulator.html#calc-title">法人携帯の費用試算</a>
+        <a href="/erp-service.html">業務ツール・ERP</a>
+        <a class="am-nav-mobile-only" href="/services.html#ec">EC運営</a>
+        <a class="am-nav-mobile-only" href="/services.html">事業内容一覧</a>
+      </div>
+      <div class="am-nav-group" role="group" aria-labelledby="nav-site">
+        <span class="am-nav-heading" id="nav-site">サイト案内</span>
+        <a href="/guides.html">暮らしと仕事のガイド</a>
+        <a class="am-nav-mobile-only" href="/media.html">運営メディア</a>
+        <a href="/about.html">運営者情報</a>
+        <a class="am-nav-mobile-only" href="/news.html">お知らせ</a>
+      </div>
+      <a class="am-nav-contact" href="/contact.html">お問い合わせ</a>
     </nav>
   </div>
 </header>
 
 <main><section class="page-header"><div class="container"><h1>サブスクの固定費を見直す｜年間費用の計算</h1><p>毎月の契約を整理し、月払いと年払いの費用・解約条件を比較する方法。</p></div></section><section class="editorial"><div class="container editorial-inner"><p class="editorial-meta">ASTRO Market 編集｜2026年12月24日 更新</p><p>カード明細で見覚えのない少額請求を見つけたら、いきなり解約せず名前から確かめましょう。アプリ内で契約したサービスは、カード明細にアプリ名が出ないことがあります。アプリストアの契約一覧と、サービスの契約画面を見比べると探しやすくなります。</p><h2>年払いは本当に安いか</h2><p>月払い980円と年払い9,800円を例にすると、1年間継続するなら月払い11,760円より年払いが1,960円安くなります。一方、6か月だけ利用するなら月払いは5,880円です。年払いの途中解約で返金がない場合、短期間の利用には不利です。</p><section class="reader-tool" aria-labelledby="subscription-title"><p class="tool-kicker">料金シミュレーター</p><h2 id="subscription-title">月払いと年払い、どちらがお得？</h2><p class="tool-intro">何か月使うかを入れると、月払いと年払いの合計を比べられます。年払いは12か月分を先に払い、途中でやめても返金されない条件で計算します。</p><form data-tool="subscription"><div class="tool-step"><span>1</span>利用する期間を決める</div><div class="tool-period"><label class="tool-field"><span>利用予定期間</span><span class="tool-input"><input name="months" type="number" inputmode="numeric" min="1" max="120" step="1" required value="12"><span class="tool-unit">か月</span></span><small>1〜120か月</small></label></div><div class="tool-step"><span>2</span>それぞれの料金を入力</div><div class="tool-plan-grid"><div class="tool-plan"><h3>月払い</h3><label class="tool-field"><span>1か月分の料金</span><span class="tool-input"><input name="monthly" type="number" inputmode="numeric" min="0" max="10000000" step="1" required value="980"><span class="tool-unit">円 / 月</span></span><small>税込の月額料金。</small></label></div><div class="tool-plan tool-plan--new"><h3>年払い</h3><label class="tool-field"><span>1年分の料金</span><span class="tool-input"><input name="yearly" type="number" inputmode="numeric" min="0" max="10000000" step="1" required value="9800"><span class="tool-unit">円 / 年</span></span><small>税込の年間料金。</small></label></div></div><div class="tool-actions"><button type="button" class="tool-action" data-calculate disabled>比較する</button><button type="button" class="tool-action tool-action--secondary" data-reset disabled>入力を元に戻す</button></div><div class="tool-step"><span>3</span>比較結果を確認</div><div class="tool-result" role="status" aria-live="polite" aria-atomic="true"><div class="tool-summary" data-state="lower"><p data-output="period">12か月間の支払総額の差</p><strong data-output="difference">1,960円</strong><p class="tool-verdict" data-output="verdict">年払いのほうがお得</p></div><div class="tool-compare"><div><div class="tool-amount"><span>月払い</span><strong data-output="a">11,760円</strong></div><progress class="tool-bar--base" data-bar="a" aria-label="月払いの総額の比較" max="11760" value="11760"></progress></div><div><div class="tool-amount"><span>年払い</span><strong data-output="b">9,800円</strong></div><progress data-bar="b" aria-label="年払いの総額の比較" max="11760" value="9800"></progress></div></div><p class="tool-detail" data-output="detail">12か月使う場合は、月払い12回分と年払い1回分を比べます。</p></div></form><p class="tool-privacy">初期値は入力例です。ご自身の条件に変更してください。入力した数値はブラウザ内で計算し、送信・保存しません。</p><noscript><p>自動計算にはJavaScriptが必要です。</p></noscript></section><h2>契約を整理する順序</h2><ol><li>サービス名・支払額・次回更新日を明細から書き出す。</li><li>家族や仕事で使っているサービスを分ける。</li><li>使っていない契約、重複する機能、無料期間中の契約を確認する。</li><li>更新日前に解約方法、返金条件、データの保存期限を確認する。</li><li>解約完了画面やメールを保存し、次回の請求を確認する。</li></ol><h2>解約前にデータと利用権を確認する</h2><p>クラウドストレージの容量を減らす場合は、保存済みデータの扱いを確認します。アプリの削除だけでは契約が終了しない場合があるので、契約した窓口から手続きしてください。無料体験も更新日と自動更新の有無を確認します。</p><p>定期購入の条件を見落とさないための確認方法は<a href="ec-guide.html">ネット通販の購入前チェック</a>にもまとめています。</p><h2>使う月だけ払うと年払いより安くなる例</h2><p>月900円・年8,400円なら、12か月利用では年払いが2,400円安く見えます。一方、使うのが8か月なら月払いは7,200円。9か月でも8,100円なので、年払いが有利になるのは10か月以上使う場合です。繁忙期やシーズン中しか使わないサービスは、価格を比べる前に利用月を書き出してみましょう。</p><aside class="editorial-note"><h2>参考情報</h2><p><strong>更新履歴：</strong>2026年12月24日、利用月数で年払いと月払いを比べる例を追加。 執筆：ASTRO Market 編集。</p><ul><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/">消費者庁の特定商取引法ガイド：通信販売</a></li><li><a href="https://www.kokusen.go.jp/mimamori/mj_mailmag/mj-shinsen509.html">国民生活センター｜ネット通販　あらかじめ入っているチェックに注意</a></li></ul><p><a href="guides.html">暮らしと仕事のガイド一覧</a> ／ <a href="contact.html">内容の訂正・お問い合わせ</a></p></aside></div></section></main>
 
-<footer class="site-footer">
-  <div class="container">
-    <nav class="am-footer-services" aria-label="法人向けサービス"><a href="/corporate-mobile.html">法人携帯・回線</a><a href="/corporate-mobile-simulator.html#calc-title">法人携帯の総額を試算</a><a href="/erp-service.html">勤怠・経費・請求のツール</a></nav>
-    <nav class="footer-links" aria-label="フッターナビゲーション"><a href="about.html">運営者情報</a><a href="media.html">運営メディア</a><a href="guides.html">暮らしと仕事のガイド</a><a href="privacy.html">プライバシーポリシー・広告について</a><a href="contact.html">お問い合わせ</a></nav>
-    <p>&copy; <span id="copyright-year">2026</span> ASTRO Market. All rights reserved.</p>
+<footer class="site-footer am-footer">
+  <div class="container am-footer-inner">
+    <div class="am-footer-grid">
+      <nav class="am-footer-group" aria-labelledby="footer-business">
+        <h2 id="footer-business">サービス</h2>
+        <ul>
+          <li><a href="/corporate-mobile.html">法人携帯・回線</a></li>
+          <li><a href="/corporate-mobile-simulator.html#calc-title">法人携帯の費用試算</a></li>
+          <li><a href="/erp-service.html">業務ツール・ERP</a></li>
+          <li><a href="/services.html#ec">EC運営</a></li>
+          <li><a href="/services.html">事業内容一覧</a></li>
+        </ul>
+      </nav>
+      <nav class="am-footer-group" aria-labelledby="footer-site">
+        <h2 id="footer-site">サイト案内</h2>
+        <ul>
+          <li><a href="/guides.html">暮らしと仕事のガイド</a></li>
+          <li><a href="/media.html">運営メディア</a></li>
+          <li><a href="/about.html">運営者情報</a></li>
+          <li><a href="/news.html">お知らせ</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="am-footer-meta">
+      <div class="am-footer-legal">
+        <a href="/privacy.html">プライバシー・広告について</a>
+        <button type="button" class="astro-analytics-settings" data-astro-analytics-settings>アクセス解析の設定</button>
+      </div>
+      <p>&copy; <span id="copyright-year">2026</span> ASTRO Market</p>
+    </div>
   </div>
-<div class="container"><button type="button" class="astro-analytics-settings" data-astro-analytics-settings>アクセス解析の設定</button></div>
 </footer>
 
 <button id="to-top" class="to-top" aria-label="ページの先頭に戻る">↑</button>

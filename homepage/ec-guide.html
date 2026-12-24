@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://astro-market.jp/assets/style.css">
 <link rel="stylesheet" href="https://astro-market.jp/assets/reader-tools-v2.css">
-<link rel="stylesheet" href="/assets/astro-ux.css">
+<link rel="stylesheet" href="/assets/astro-ux.css?v=20261224-nav">
 </head>
 <body>
 
@@ -21,27 +21,61 @@
     <button class="nav-toggle" id="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
-    <nav class="nav" id="nav">
-      <div class="am-mobile-services" aria-label="主なサービス"><a href="/corporate-mobile.html">法人携帯・回線</a><a href="/corporate-mobile-simulator.html#calc-title">法人携帯の総額を試算</a><a href="/erp-service.html">勤怠・経費・請求のツール</a></div>
-      <a href="services.html">事業内容</a>
-      <a href="about.html">代表者情報</a>
-      <a href="news.html">お知らせ</a>
-      <a href="guides.html">暮らしと仕事のガイド</a>
-      <a href="media.html">運営メディア</a>
-      <a href="contact.html">お問い合わせ</a>
+    <nav class="nav am-nav" id="nav" aria-label="メインメニュー">
+      <div class="am-nav-group" role="group" aria-labelledby="nav-services">
+        <span class="am-nav-heading" id="nav-services">サービス</span>
+        <a href="/corporate-mobile.html">法人携帯・回線</a>
+        <a class="am-nav-mobile-only" href="/corporate-mobile-simulator.html#calc-title">法人携帯の費用試算</a>
+        <a href="/erp-service.html">業務ツール・ERP</a>
+        <a class="am-nav-mobile-only" href="/services.html#ec">EC運営</a>
+        <a class="am-nav-mobile-only" href="/services.html">事業内容一覧</a>
+      </div>
+      <div class="am-nav-group" role="group" aria-labelledby="nav-site">
+        <span class="am-nav-heading" id="nav-site">サイト案内</span>
+        <a href="/guides.html">暮らしと仕事のガイド</a>
+        <a class="am-nav-mobile-only" href="/media.html">運営メディア</a>
+        <a href="/about.html">運営者情報</a>
+        <a class="am-nav-mobile-only" href="/news.html">お知らせ</a>
+      </div>
+      <a class="am-nav-contact" href="/contact.html">お問い合わせ</a>
     </nav>
   </div>
 </header>
 
 <main><section class="page-header"><div class="container"><h1>ネット通販で失敗しない買い方｜購入前のチェック</h1><p>商品価格、送料、販売元、返品・解約条件を購入者の視点で確認するガイド。</p></div></section><section class="editorial"><div class="container editorial-inner"><p class="editorial-meta">ASTRO Market 編集｜2026年12月24日 更新</p><p>検索結果で一番安い店を見つけたら、注文を確定する前に送料と型番を見比べましょう。同じ写真でも、別売りの付属品が必要なことがあります。迷ったら、送料込みの金額、販売元、返品できる条件から見ましょう。</p><h2>商品価格ではなく支払総額で比べる</h2><p class="am-swipe-note">表は横にスクロールできます <span aria-hidden="true">↔</span></p><div class="table-scroll" tabindex="0" role="region" aria-label="横にスクロールできる表"><table class="about-table"><thead><tr><th>同じ商品の税込価格を比較</th><th>A店</th><th>B店</th></tr></thead><tbody><tr><td>商品価格</td><td class="am-money-cell">2,980円</td><td class="am-money-cell">3,300円</td></tr><tr><td>送料</td><td class="am-money-cell">660円</td><td class="am-money-cell">0円</td></tr><tr><td>支払総額</td><td class="am-money-cell">3,640円</td><td class="am-money-cell">3,300円</td></tr></tbody></table></div><p>この例では表示価格が高いB店が340円安くなります。ポイントは現金値引きとは区別し、有効期限や利用条件を確認します。セット品の場合は容量、個数、型番をそろえて比較します。</p><h2>販売元と発送元を確認する</h2><p>モール内の店舗でも販売者が異なる場合があります。販売業者の名称、連絡先、所在地、返品窓口を確認し、見慣れないサイトは公式ブランドの案内からたどり直します。鍵マークやレビューがあっても、それだけで信用できるとは限りません。極端に安い商品や、不自然な支払い方法を指定する店は、注文前に販売元を確かめましょう。</p><h2>返品・定期購入の条件は注文前に読む</h2><p>通販は訪問販売などと異なり、一般にクーリング・オフ制度の対象ではありません。返品特約がある場合はその条件を確認してください。特約の表示がない場合には、商品受領から8日以内の返品が認められることがあります。返送料は原則として購入者が負担します。個別の条件や取引形態によって異なります。</p><p>初回だけ安い商品では、2回目以降の価格、購入回数、解約の期限と窓口を確認します。最終確認画面は注文確定前に保存しておくと、後から契約内容を確認する際に役立ちます。</p><section class="reader-tool" aria-labelledby="purchase-title"><p class="tool-kicker">確認チェックリスト</p><h2 id="purchase-title">注文前のチェックリスト</h2><p>確認できた項目にチェックを入れてください。入力内容は送信・保存されません。</p><div class="reader-check" data-check><div class="check-progress"><p class="tool-result" role="status" aria-live="polite">0 / 6 項目確認済み</p><progress max="6" value="0" aria-label="確認した項目数"></progress></div><label><input type="checkbox"> <span>型番・サイズ・数量・付属品が希望と一致している</span></label><label><input type="checkbox"> <span>税込総額・送料・追加費用を確認した</span></label><label><input type="checkbox"> <span>販売元と問い合わせ窓口を確認した</span></label><label><input type="checkbox"> <span>発送予定・保証・返品条件を確認した</span></label><label><input type="checkbox"> <span>定期購入や追加オプションの有無を確認した</span></label><label><input type="checkbox"> <span>注文確定画面と取引条件を確認した</span></label><div class="tool-actions"><button type="button" class="tool-action tool-action--secondary" data-clear disabled>チェックを解除</button></div></div></section><h2>商品が届かない、説明と異なる場合</h2><p>注文番号、支払記録、商品ページ、連絡履歴を残し、販売者や決済事業者の正式な窓口へ相談します。解決しない場合は消費者ホットライン188などに相談してください。不審なサイトでカード情報を入力した場合は、カード会社にも速やかに連絡します。</p><h2>送料と返品条件で買い先が変わる例</h2><p>同じ品がA店で2,980円＋送料660円、B店で3,480円・送料込みなら、1点だけ買う場合はB店が160円安くなります。サイズ違いで返品する可能性がある品なら、注文前に「自己都合で返品できるか」「返送料を誰が負担するか」も確認しましょう。価格と購入条件は別々に比べる方が迷いません。</p><aside class="editorial-note"><h2>参考情報</h2><p><strong>更新履歴：</strong>2026年12月24日、送料と返品条件を比べる例を追加。 執筆：ASTRO Market 編集。</p><ul><li><a href="https://www.caa.go.jp/policies/policy/consumer_policy/caution/internet/trouble/internet.html">消費者庁｜インターネット通販トラブル</a></li><li><a href="https://www.no-trouble.caa.go.jp/what/mailorder/">消費者庁の特定商取引法ガイド：通信販売</a></li><li><a href="https://www.kokusen.go.jp/soudan_now/data/online-shopping-scams.html">国民生活センター｜悪質通販サイトのトラブルにあわないために</a></li></ul><p><a href="guides.html">暮らしと仕事のガイド一覧</a> ／ <a href="contact.html">内容の訂正・お問い合わせ</a></p></aside></div></section></main>
 
-<footer class="site-footer">
-  <div class="container">
-    <nav class="am-footer-services" aria-label="法人向けサービス"><a href="/corporate-mobile.html">法人携帯・回線</a><a href="/corporate-mobile-simulator.html#calc-title">法人携帯の総額を試算</a><a href="/erp-service.html">勤怠・経費・請求のツール</a></nav>
-    <nav class="footer-links" aria-label="フッターナビゲーション"><a href="about.html">運営者情報</a><a href="media.html">運営メディア</a><a href="guides.html">暮らしと仕事のガイド</a><a href="privacy.html">プライバシーポリシー・広告について</a><a href="contact.html">お問い合わせ</a></nav>
-    <p>&copy; <span id="copyright-year">2026</span> ASTRO Market. All rights reserved.</p>
+<footer class="site-footer am-footer">
+  <div class="container am-footer-inner">
+    <div class="am-footer-grid">
+      <nav class="am-footer-group" aria-labelledby="footer-business">
+        <h2 id="footer-business">サービス</h2>
+        <ul>
+          <li><a href="/corporate-mobile.html">法人携帯・回線</a></li>
+          <li><a href="/corporate-mobile-simulator.html#calc-title">法人携帯の費用試算</a></li>
+          <li><a href="/erp-service.html">業務ツール・ERP</a></li>
+          <li><a href="/services.html#ec">EC運営</a></li>
+          <li><a href="/services.html">事業内容一覧</a></li>
+        </ul>
+      </nav>
+      <nav class="am-footer-group" aria-labelledby="footer-site">
+        <h2 id="footer-site">サイト案内</h2>
+        <ul>
+          <li><a href="/guides.html">暮らしと仕事のガイド</a></li>
+          <li><a href="/media.html">運営メディア</a></li>
+          <li><a href="/about.html">運営者情報</a></li>
+          <li><a href="/news.html">お知らせ</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="am-footer-meta">
+      <div class="am-footer-legal">
+        <a href="/privacy.html">プライバシー・広告について</a>
+        <button type="button" class="astro-analytics-settings" data-astro-analytics-settings>アクセス解析の設定</button>
+      </div>
+      <p>&copy; <span id="copyright-year">2026</span> ASTRO Market</p>
+    </div>
   </div>
-<div class="container"><button type="button" class="astro-analytics-settings" data-astro-analytics-settings>アクセス解析の設定</button></div>
 </footer>
 
 <button id="to-top" class="to-top" aria-label="ページの先頭に戻る">↑</button>
