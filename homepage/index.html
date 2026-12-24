@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="/assets/astro-original-visuals.css">
 <link rel="stylesheet" href="/assets/astro-guide-paths.css">
 <link rel="stylesheet" href="/assets/astro-ux.css?v=20261224-nav">
-<link rel="stylesheet" href="/assets/astro-home.css?v=20261224-home">
-<script defer src="/assets/astro-home.js?v=20261224-home"></script>
+<link rel="stylesheet" href="/assets/astro-home.css?v=20261224-scroll">
+<script defer src="/assets/astro-home.js?v=20261224-scroll"></script>
 </head>
 <body>
 
@@ -65,24 +65,24 @@
       </span>
     </div><div class="container am-home-hero-grid">
       <div class="am-home-hero-copy">
-        <h1>社用スマホも、<br>仕事の道具も、<br class="am-mobile-break">今の会社に合うものへ。</h1>
+        <h1 class="am-home-catchphrase">社用スマホも、<br>仕事の道具も、<br class="am-mobile-break">今の会社に合うものへ。</h1>
         <p class="hero-lead">ASTRO Marketは、中小企業・個人事業主の法人携帯・回線の見直しと、勤怠・経費・請求に使う業務ツール選びをお手伝いします。</p>
         <div class="am-actions"><a class="btn" href="#business-services">事業案内を見る</a><a class="btn btn-outline" href="contact.html">お問い合わせ</a></div>
       </div>
       <div class="hero-photo"><img src="assets/images/hero-city.jpg" alt="オフィス街の風景" width="900" height="600" loading="eager" fetchpriority="high"></div>
     </div><button type="button" class="scroll-cue" id="scroll-cue" aria-label="下にスクロール">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-    </button></section><section class="am-section " id="business-services" aria-labelledby="business-services-title"><div class="container am-inner"><h2 id="business-services-title" data-enter="left">事業案内</h2><div class="am-grid"><article class="am-card" data-enter="up"><div class="astro-original-media"><img src="assets/images/mobile-service.jpg" alt="法人携帯を手に取るビジネスパーソン" width="1000" height="667" loading="lazy"></div><h3>法人携帯・回線</h3><p>契約の更新、乗り換え、回線の追加をご相談いただけます。今の端末代がいくら残っているか、割引終了後の月額も含め、今の契約と見直し案を比べます。</p><a href="corporate-mobile.html" class="am-arrow">法人携帯・回線の相談内容を見る <span aria-hidden="true">→</span></a></article><article class="am-card" data-enter="right"><div class="astro-original-media"><img src="assets/images/erp-service.jpg" alt="ERPダッシュボードを表示したノートパソコン" width="1000" height="667" loading="lazy"></div><h3>業務ツール・ERP</h3><p>打刻漏れの訂正や経費の承認など、手間がかかっている作業を伺います。今の仕事の流れに合うツールを一緒に探します。</p><a href="erp-service.html" class="am-arrow">勤怠・経費・請求の相談内容を見る <span aria-hidden="true">→</span></a></article></div></div></section><section class="am-section am-tint" id="business-resources" aria-labelledby="business-resources-title">
-  <div class="container am-inner"><h2 id="business-resources-title" data-enter="left">仕事のガイド・試算ツール</h2>
-    <p class="am-home-resources-intro" data-enter="up">相談の前に、見積書の読み方を調べたり、自社の数字で費用を比べたりできます。</p>
+    </button></section><section class="am-section " id="business-services" aria-labelledby="business-services-title"><div class="container am-inner"><h2 data-enter="left" id="business-services-title">事業案内</h2><div class="am-grid"><article class="am-card" data-enter="left"><div class="astro-original-media"><img src="assets/images/mobile-service.jpg" alt="法人携帯を手に取るビジネスパーソン" width="1000" height="667" loading="lazy"></div><h3>法人携帯・回線</h3><p>契約の更新、乗り換え、回線の追加をご相談いただけます。今の端末代がいくら残っているか、割引終了後の月額も含め、今の契約と見直し案を比べます。</p><a href="corporate-mobile.html" class="am-arrow">法人携帯・回線の相談内容を見る <span aria-hidden="true">→</span></a></article><article class="am-card" data-enter="left"><div class="astro-original-media"><img src="assets/images/erp-service.jpg" alt="ERPダッシュボードを表示したノートパソコン" width="1000" height="667" loading="lazy"></div><h3>業務ツール・ERP</h3><p>打刻漏れの訂正や経費の承認など、手間がかかっている作業を伺います。今の仕事の流れに合うツールを一緒に探します。</p><a href="erp-service.html" class="am-arrow">勤怠・経費・請求の相談内容を見る <span aria-hidden="true">→</span></a></article></div></div></section><section class="am-section am-tint" id="business-resources" aria-labelledby="business-resources-title">
+  <div class="container am-inner"><h2 data-enter="left" id="business-resources-title">仕事のガイド・試算ツール</h2>
+    <p class="am-home-resources-intro">相談の前に、見積書の読み方を調べたり、自社の数字で費用を比べたりできます。</p>
     <div class="am-home-resource-grid">
-      <article class="am-home-resource" data-enter="up"><span>試算ツール</span><h3><a href="corporate-mobile-simulator.html#calc-title">法人携帯の総額を比べる</a></h3><p>今の契約と切り替え案を、端末代も含めて24・36か月で比較できます。</p></article>
-      <article class="am-home-resource" data-enter="up"><span>ガイド</span><h3><a href="corporate-mobile-guide.html#terminal-options">法人携帯の見積書を読む</a></h3><p>回線料、端末の残りの支払い、割引の期限をどこで見るかまとめました。</p></article>
-      <article class="am-home-resource" data-enter="right"><span>ガイド・試用チェック</span><h3><a href="erp-guide.html">業務ツールを試す</a></h3><p>打刻訂正や承認など、導入前に試しておきたい操作が分かります。</p></article>
+      <article class="am-home-resource" data-enter="left"><span>試算ツール</span><h3><a href="corporate-mobile-simulator.html#calc-title">法人携帯の総額を比べる</a></h3><p>今の契約と切り替え案を、端末代も含めて24・36か月で比較できます。</p></article>
+      <article class="am-home-resource" data-enter="left"><span>ガイド</span><h3><a href="corporate-mobile-guide.html#terminal-options">法人携帯の見積書を読む</a></h3><p>回線料、端末の残りの支払い、割引の期限をどこで見るかまとめました。</p></article>
+      <article class="am-home-resource" data-enter="left"><span>ガイド・試用チェック</span><h3><a href="erp-guide.html">業務ツールを試す</a></h3><p>打刻訂正や承認など、導入前に試しておきたい操作が分かります。</p></article>
     </div>
     <a class="am-arrow am-home-all-guides" href="guides.html#business-mobile">法人向けガイド一覧 <span aria-hidden="true">→</span></a>
   </div>
-</section><section class="am-section "><div class="container am-inner"><h2 data-enter="left">ご相談の流れ</h2><ol class="am-steps"><li><strong>いまの状況を教えてください</strong><br>台数や利用人数、いつ頃見直したいかをお聞かせください。</li><li><strong>費用と作業を比べます</strong><br>今の支払いと、切り替えに必要な費用や作業を確認します。</li><li><strong>契約先と費用を確認します</strong><br>お申し込みの前に、どこに何を依頼し、いくらかかるかを確認します。</li></ol><div class="am-actions"><a class="btn" href="contact.html">相談する</a></div></div></section><section class="am-section "><div class="container am-inner"><h2 data-enter="left">よくあるご質問</h2><details><summary>見積書がなくても相談できますか？</summary><p>はい。まずは台数と、今困っていることをお聞かせください。請求書や契約番号は、最初のご連絡には不要です。</p></details><details><summary>このサイトで回線や製品の契約が完了しますか？</summary><p>契約はこのサイトでは行いません。相談内容に合わせて、契約先や申し込みの手順をご案内します。</p></details><details><summary>費用はどこで分かりますか？</summary><p>お申し込みの前にご案内します。回線・端末・ソフトの代金と、導入作業などにかかる費用は分けてお伝えします。</p></details></div></section><section class="am-section "><div class="container am-inner"><h2 data-enter="left">暮らしのガイド・運営メディア</h2><div class="am-grid"><article class="am-card"><h3>暮らしの固定費</h3><p>家族のスマホや自宅のネット代を試算したり、毎月のサブスク代を見直したりできます。</p><a href="guides.html#household" class="am-arrow">個人・家庭向けガイドを見る <span aria-hidden="true">→</span></a></article><article class="am-card"><div class="astro-original-media"><img src="assets/images/ec-service.jpg" alt="オンラインストアの画面を表示したノートパソコンと発送用の段ボール" width="1000" height="667" loading="lazy"></div><h3>EC運営・情報メディア</h3><p>雑貨・小物のオンライン販売のほか、全国の釣り場情報をまとめた「TSURISIRU」を運営しています。</p><a href="media.html" class="am-arrow">運営メディアを見る <span aria-hidden="true">→</span></a></article></div></div></section>
+</section><section class="am-section "><div class="container am-inner"><h2 data-enter="left">ご相談の流れ</h2><ol class="am-steps"><li><strong>いまの状況を教えてください</strong><br>台数や利用人数、いつ頃見直したいかをお聞かせください。</li><li><strong>費用と作業を比べます</strong><br>今の支払いと、切り替えに必要な費用や作業を確認します。</li><li><strong>契約先と費用を確認します</strong><br>お申し込みの前に、どこに何を依頼し、いくらかかるかを確認します。</li></ol><div class="am-actions"><a class="btn" href="contact.html">相談する</a></div></div></section><section class="am-section "><div class="container am-inner"><h2 data-enter="left">よくあるご質問</h2><details><summary>見積書がなくても相談できますか？</summary><p>はい。まずは台数と、今困っていることをお聞かせください。請求書や契約番号は、最初のご連絡には不要です。</p></details><details><summary>このサイトで回線や製品の契約が完了しますか？</summary><p>契約はこのサイトでは行いません。相談内容に合わせて、契約先や申し込みの手順をご案内します。</p></details><details><summary>費用はどこで分かりますか？</summary><p>お申し込みの前にご案内します。回線・端末・ソフトの代金と、導入作業などにかかる費用は分けてお伝えします。</p></details></div></section><section class="am-section "><div class="container am-inner"><h2 data-enter="left">暮らしのガイド・運営メディア</h2><div class="am-grid"><article class="am-card" data-enter="left"><h3>暮らしの固定費</h3><p>家族のスマホや自宅のネット代を試算したり、毎月のサブスク代を見直したりできます。</p><a href="guides.html#household" class="am-arrow">個人・家庭向けガイドを見る <span aria-hidden="true">→</span></a></article><article class="am-card" data-enter="left"><div class="astro-original-media"><img src="assets/images/ec-service.jpg" alt="オンラインストアの画面を表示したノートパソコンと発送用の段ボール" width="1000" height="667" loading="lazy"></div><h3>EC運営・情報メディア</h3><p>雑貨・小物のオンライン販売のほか、全国の釣り場情報をまとめた「TSURISIRU」を運営しています。</p><a href="media.html" class="am-arrow">運営メディアを見る <span aria-hidden="true">→</span></a></article></div></div></section>
 </main>
 
 <footer class="site-footer am-footer">

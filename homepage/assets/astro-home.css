@@ -19,11 +19,10 @@
 @media(min-width:900px){.astro-restored-hero .am-home-hero-grid{grid-template-columns:1.03fr .97fr}.astro-restored-hero .am-home-hero-grid .hero-photo img{max-height:none}}
 @media(max-width:899px){.astro-restored-hero .am-home-hero-grid .hero-photo img{max-height:300px}}
 @media(max-width:700px){.am-home-resource-grid{grid-template-columns:1fr;gap:10px}.am-mobile-break{display:inline}.astro-restored-hero .am-home-hero-grid .hero-photo img{max-height:205px}}
+/* Keep the translated cards within each section, not near the browser edge. */
+main .am-section{overflow-x:clip}
+@media print{[data-enter],.am-home-catchphrase{transform:none!important;opacity:1!important}}
 @media(prefers-reduced-motion:no-preference){
- [data-enter].am-home-entered{animation:am-home-in .52s cubic-bezier(.2,.65,.25,1) both}
- [data-enter="left"]{--am-x:-13px;--am-y:0}
- [data-enter="right"]{--am-x:13px;--am-y:0}
- [data-enter="up"]{--am-x:0;--am-y:14px}
- @keyframes am-home-in{from{opacity:.2;transform:translate(var(--am-x,0),var(--am-y,0))}to{opacity:1;transform:none}}
+  .astro-restored-hero .am-home-catchphrase{animation:am-catchphrase-arrive 1.06s cubic-bezier(.18,.6,.26,1) both}
+  @keyframes am-catchphrase-arrive{from{opacity:.32;transform:translate3d(0,21px,0)}to{opacity:1;transform:none}}
 }
-@media print{[data-enter].am-home-entered{animation:none!important;transform:none!important;opacity:1!important}}
