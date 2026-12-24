@@ -216,7 +216,7 @@
     get('term').value = '24';
     syncTerm();
     for (const [index, prefix] of ['old', 'new'].entries()) keys.forEach((k, i) => { get(prefix+'-'+k).value = fmt.format(models[num][index][i]); });
-    get('am-model').textContent = '選択中：' + button.textContent.trim() + '（架空の例）';
+    get('am-model').textContent = '選択中：' + button.textContent.trim();
     calculate();
   }));
   get('am-save').addEventListener('click', () => {
