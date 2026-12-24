@@ -1,0 +1,43 @@
+:root{--color-text-soft:#40516a}
+.site-header,.site-header.is-scrolled{background:#fff;backdrop-filter:none;border-bottom-color:#dbe4ee}
+.site-header.is-scrolled{box-shadow:0 2px 8px #142b4610}
+.am-mobile-services{display:none}
+.am-footer-services{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 auto 18px;padding:0 0 14px;border-bottom:1px solid #dbe4ee;font-size:.9rem;font-weight:650}
+.am-footer-services a{color:#174687}
+.am-compact-head{padding-block:clamp(26px,5vw,54px)}
+.am-heading-actions{justify-content:center}
+.am-contact-head .page-illustration svg{width:76px;height:76px}
+.am-guide-overview-title{margin:1.2rem 0 0;font-size:1.16rem;color:#17385c}
+.am-secondary-controls{margin:.75rem 0 1rem}
+.am-secondary-controls summary{font-weight:650;color:#174687;cursor:pointer}
+#calc-title,#family-title,#contact-form,#erp-estimate{scroll-margin-top:90px}
+.am-swipe-note{display:none}
+.editorial-inner,.am-inner,.reader-tool,.am-tool,.table-scroll,.am-scroll{min-width:0;max-width:100%}
+.table-scroll,.am-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.table-scroll:focus-visible,.am-scroll:focus-visible{outline:2px solid #174687;outline-offset:2px}
+.am-about-action{margin:0 auto 28px;text-align:center}
+.about-table a[href^="mailto:"]{display:inline-block;overflow-wrap:anywhere;font-size:clamp(.8rem,3.25vw,1rem)}
+#business-services .am-card,.am-click-card{position:relative}
+#business-services .am-card .am-arrow::after,.am-click-card .am-arrow::after{position:absolute;inset:0;content:""}
+#business-services .am-card:hover,.am-click-card:hover{border-color:#7597c2}
+.erp-steps{display:grid;gap:12px;padding:0;list-style:none;counter-reset:astro-steps}
+.erp-steps li{counter-increment:astro-steps;position:relative;padding:14px 16px 14px 54px;border:1px solid #dbe5f0;border-radius:12px;background:#f6f9fd}
+.erp-steps li::before{content:counter(astro-steps);position:absolute;left:14px;top:14px;display:grid;place-items:center;width:28px;height:28px;background:#174687;color:white;border-radius:50%;font-weight:700}
+@media(max-width:1050px){
+ .nav .am-mobile-services{display:grid;gap:2px;background:#eef5ff;padding:6px 0;border-bottom:1px solid #dbe4ee}
+ .nav .am-mobile-services a{padding:8px 20px;font-weight:700;color:#174687}
+ .nav.is-open{max-height:min(74dvh,500px);overflow:auto}
+}
+@media(max-width:620px){
+ .astro-restored-hero .hero-photo img{display:block;max-height:220px;object-fit:cover;margin-inline:auto}
+ .am-swipe-note{display:block;margin:.85rem 0 .2rem!important;color:#40516a;font-size:.81rem;line-height:1.5}
+ .am-swipe-note+.table-scroll,.am-swipe-note+.am-scroll{margin-top:.3rem}
+ .table-scroll>table:has(thead th:nth-child(3)),.am-scroll>table:has(thead th:nth-child(3)){min-width:460px;table-layout:auto}
+ .table-scroll>table:has(thead th:nth-child(4)),.am-scroll>table:has(thead th:nth-child(4)){min-width:550px}
+ .table-scroll>table th,.table-scroll>table td,.am-scroll>table th,.am-scroll>table td{padding:9px 12px;font-size:.88rem;overflow-wrap:normal;word-break:normal}
+ .am-scroll table tbody td,.table-scroll .am-money-cell,#family-months td{white-space:nowrap;font-variant-numeric:tabular-nums}
+ .am-tool #am-compare th{min-width:9rem}
+ .am-compact-head h1{line-break:strict;overflow-wrap:normal}
+ .to-top{display:none!important}
+}
+@media print{.am-swipe-note,.am-footer-services,.am-mobile-services{display:none!important}.table-scroll,.am-scroll{overflow:visible}.table-scroll>table,.am-scroll>table{min-width:0!important}}
