@@ -20,8 +20,15 @@
     'family_tool_start','family_tool_complete','family_tool_print','family_tool_save','family_tool_share',
     'erp_tool_start','erp_tool_complete','erp_tool_print','guide_to_service','service_to_contact','contact_submit_success','business_inquiry_success'
   ]);
+  // The Google library can read browser URLs itself. Never load it on a
+  // URL with unsolicited parameters, even if our own event sanitizes them.
+  function collectableUrl(u) {
+    return !u.search || (u.origin === location.origin && u.pathname === '/contact.html' && /^\?topic=(mobile|erp|ec|editorial|other)$/.test(u.search));
+  }
   function start(){
-    if (active || choice !== 'allow') return;
+    if (active || choice !== 'allow' || !collectableUrl(location)) return;
+    if (location.hash && !document.getElementById(location.hash.slice(1))) return;
+    try { const prior = new URL(document.referrer); if (!collectableUrl(prior) || prior.hash) return; } catch {}
     window[disabled] = false;
     window.dataLayer = window.dataLayer || [];
     tracker = function(){ window.dataLayer.push(arguments); };
