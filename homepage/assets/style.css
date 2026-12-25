@@ -55,7 +55,7 @@ a {
 .site-header {
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.85);
+  background: #ffffff;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   z-index: 20;
